@@ -139,6 +139,8 @@ def main():
     log(f"built image {tag}")
     repin_and_deploy(cfg["service_uuid"], builder, tag)
     wait_healthy(cfg["loopback"])
+    api("POST", f"applications/{builder}/stop?docker_cleanup=false")
+    log(f"builder {builder} stopped")
     log(f"{env}/frontend DONE — live at {cfg['public']}")
 
 
